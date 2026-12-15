@@ -4,7 +4,7 @@
 /config/.env
 /logs/*
 /tmp/*
-/schema/schemaFerreteria.sql
+/config/schema/schemaFerreteria.sql
 /vendor/*
 
 # OS generated files #

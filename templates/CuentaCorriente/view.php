@@ -1,0 +1,47 @@
+<?php
+/**
+ * @var \App\View\AppView $this
+ * @var \App\Model\Entity\CuentaCorriente $cuentaCorrienteEntity
+ */
+?>
+<div class="row">
+    <aside class="column">
+        <div class="side-nav">
+            <h4 class="heading"><?= __('Menu') ?></h4>
+            <?= $this->Html->link(__('Edit Cuenta Corriente'), ['action' => 'edit', $cuentaCorrienteEntity->id_movimiento_cc], ['class' => 'side-nav-item']) ?>
+            <?= $this->Form->postLink(__('Delete Cuenta Corriente'), ['action' => 'delete', $cuentaCorrienteEntity->id_movimiento_cc], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $cuentaCorrienteEntity->id_movimiento_cc), 'class' => 'side-nav-item']) ?>
+            <?= $this->Html->link(__('List Cuenta Corriente'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+            <?= $this->Html->link(__('Nueva Cuenta Corriente'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
+        </div>
+    </aside>
+    <div class="column column-80">
+        <div class="cuentaCorriente view content">
+            <h3><?= h($cuentaCorrienteEntity->tipo_movimiento) ?></h3>
+            <table>
+                <tr>
+                    <th><?= __('Tipo Movimiento') ?></th>
+                    <td><?= h($cuentaCorrienteEntity->tipo_movimiento) ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Cliente') ?></th>
+                    <td><?= h($cuentaCorrienteEntity->cliente->razon_social ?? '') ?></td>
+                <tr>
+                    <th><?= __('Monto') ?></th>
+                    <td><?= $this->Number->format($cuentaCorrienteEntity->monto) ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Saldo Resultante') ?></th>
+                    <td><?= $this->Number->format($cuentaCorrienteEntity->saldo_resultante) ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Numero Factura') ?></th>
+                    <td><?= ($cuentaCorrienteEntity->venta->numero_factura !== null && $cuentaCorrienteEntity->venta->numero_factura !== '') ? h($cuentaCorrienteEntity->venta->numero_factura) : h('Factura no encontrada') ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Fecha Hora') ?></th>
+                    <td><?= h($cuentaCorrienteEntity->fecha_hora) ?></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

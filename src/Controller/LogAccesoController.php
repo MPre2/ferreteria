@@ -17,7 +17,9 @@ class LogAccesoController extends AppController
      */
     public function index()
     {
-        $query = $this->LogAcceso->find();
+        $query = $this->LogAcceso->find()
+            ->contain(['Usuario'])
+            ->orderBy(['LogAcceso.fecha_hora' => 'DESC', 'LogAcceso.id_log' => 'DESC']);
         $logAcceso = $this->paginate($query);
 
         $this->set(compact('logAcceso'));
@@ -32,7 +34,7 @@ class LogAccesoController extends AppController
      */
     public function view($id = null)
     {
-        $logAccesoEntity = $this->LogAcceso->get($id, contain: []);
+        $logAccesoEntity = $this->LogAcceso->get($id, contain: ['Usuario']);
         $this->set(compact('logAccesoEntity'));
     }
 

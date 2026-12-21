@@ -2,7 +2,12 @@
 /**
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\Proveedor> $proveedor
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'Proveedor', 'delete');
 ?>
 <div class="proveedor index content">
     <?= $this->Html->link(__('Nuevo Proveedor'), ['action' => 'add'], ['class' => 'button float-right']) ?>
@@ -26,14 +31,16 @@
                     <td class="actions">
                         <?= $this->Html->link(__('Ver'), ['action' => 'view', $proveedorEntity->id_proveedor]) ?>
                         <?= $this->Html->link(__('Editar'), ['action' => 'edit', $proveedorEntity->id_proveedor]) ?>
-                        <?= $this->Form->postLink(
-                            __('Eliminar'),
-                            ['action' => 'delete', $proveedorEntity->id_proveedor],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $proveedorEntity->id_proveedor),
-                            ]
-                        ) ?>
+                        <?php if ($canDelete) : ?>
+                            <?= $this->Form->postLink(
+                                __('Eliminar'),
+                                ['action' => 'delete', $proveedorEntity->id_proveedor],
+                                [
+                                    'method' => 'delete',
+                                    'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $proveedorEntity->id_proveedor),
+                                ]
+                            ) ?>
+                        <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

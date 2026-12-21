@@ -2,7 +2,12 @@
 /**
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\SolicitudCompra> $solicitudes
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canEdit = AccessControl::canAccess($currentRole ?? null, 'SolicitudCompra', 'edit');
 ?>
 <div class="solicitud-compra index content">
     <h3>Solicitudes de compra</h3>
@@ -16,7 +21,9 @@
                     <th>Cantidad solicitada</th>
                     <th>Fecha</th>
                     <th>Estado</th>
-                    <th>Acciones</th>
+                    <?php if ($canEdit) : ?>
+                        <th>Acciones</th>
+                    <?php endif; ?>
                 </tr>
             </thead>
             <tbody>
@@ -32,12 +39,14 @@
                         </td>
                         <td><?= h($solicitud->fecha_hora) ?></td>
                         <td><?= h($solicitud->estado) ?></td>
-                        <td>
-                            <?= $this->Html->link(
-                                'Completar',
-                                ['action' => 'edit', $solicitud->id_solicitud_compra],
-                            ) ?>
-                        </td>
+                        <?php if ($canEdit) : ?>
+                            <td>
+                                <?= $this->Html->link(
+                                    'Completar',
+                                    ['action' => 'edit', $solicitud->id_solicitud_compra],
+                                ) ?>
+                            </td>
+                        <?php endif; ?>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

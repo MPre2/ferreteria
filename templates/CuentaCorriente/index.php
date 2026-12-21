@@ -2,10 +2,19 @@
 /**
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\CuentaCorriente> $cuentaCorriente
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canAdd = AccessControl::canAccess($currentRole ?? null, 'CuentaCorriente', 'add');
+$canEdit = AccessControl::canAccess($currentRole ?? null, 'CuentaCorriente', 'edit');
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'CuentaCorriente', 'delete');
 ?>
 <div class="cuentaCorriente index content">
-    <?= $this->Html->link(__('Nueva Cuenta Corriente'), ['action' => 'add'], ['class' => 'button float-right']) ?>
+    <?php if ($canAdd) : ?>
+        <?= $this->Html->link(__('Nueva Cuenta Corriente'), ['action' => 'add'], ['class' => 'button float-right']) ?>
+    <?php endif; ?>
     <h3><?= __('Cuenta Corriente') ?></h3>
     <div class="table-responsive">
         <table>
@@ -41,15 +50,19 @@
                     <td><?= ($numeroFactura !== null && $numeroFactura !== '') ? h($numeroFactura) : h('Factura no encontrada') ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('Ver'), ['action' => 'view', $cuentaCorrienteEntity->id_movimiento_cc]) ?>
-                        <?= $this->Html->link(__('Editar'), ['action' => 'edit', $cuentaCorrienteEntity->id_movimiento_cc]) ?>
-                        <?= $this->Form->postLink(
-                            __('Eliminar'),
-                            ['action' => 'delete', $cuentaCorrienteEntity->id_movimiento_cc],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $cuentaCorrienteEntity->id_movimiento_cc),
-                            ]
-                        ) ?>
+                        <?php if ($canEdit) : ?>
+                            <?= $this->Html->link(__('Editar'), ['action' => 'edit', $cuentaCorrienteEntity->id_movimiento_cc]) ?>
+                        <?php endif; ?>
+                        <?php if ($canDelete) : ?>
+                            <?= $this->Form->postLink(
+                                __('Eliminar'),
+                                ['action' => 'delete', $cuentaCorrienteEntity->id_movimiento_cc],
+                                [
+                                    'method' => 'delete',
+                                    'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $cuentaCorrienteEntity->id_movimiento_cc),
+                                ]
+                            ) ?>
+                        <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

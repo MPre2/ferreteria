@@ -2,7 +2,12 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\DetalleCompra $detalleCompraEntity
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'DetalleCompra', 'delete');
 ?>
 <div class="row">
     <aside class="column">
@@ -13,17 +18,19 @@
                 ['action' => 'edit', $detalleCompraEntity->id_detalle_compra],
                 ['class' => 'side-nav-item'],
             ) ?>
-            <?= $this->Form->postLink(
-                __('Delete Detalle Compra'),
-                ['action' => 'delete', $detalleCompraEntity->id_detalle_compra],
-                [
-                    'confirm' => __(
-                        'Esta seguro que desea eliminar? Esta accion no se puede revertir',
-                        $detalleCompraEntity->id_detalle_compra,
-                    ),
-                    'class' => 'side-nav-item',
-                ],
-            ) ?>
+            <?php if ($canDelete) : ?>
+                <?= $this->Form->postLink(
+                    __('Delete Detalle Compra'),
+                    ['action' => 'delete', $detalleCompraEntity->id_detalle_compra],
+                    [
+                        'confirm' => __(
+                            'Esta seguro que desea eliminar? Esta accion no se puede revertir',
+                            $detalleCompraEntity->id_detalle_compra,
+                        ),
+                        'class' => 'side-nav-item',
+                    ],
+                ) ?>
+            <?php endif; ?>
             <?= $this->Html->link(
                 __('List Detalle Compra'),
                 ['action' => 'index'],

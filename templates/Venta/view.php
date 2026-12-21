@@ -2,27 +2,40 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Ventum $ventum
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canAdd = AccessControl::canAccess($currentRole ?? null, 'Venta', 'add');
+$canEdit = AccessControl::canAccess($currentRole ?? null, 'Venta', 'edit');
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'Venta', 'delete');
 ?>
 <div class="row">
     <aside class="column">
         <div class="side-nav">
             <h4 class="heading"><?= __('Menu') ?></h4>
-            <?= $this->Html->link(
-                __('Editar'),
-                ['action' => 'edit', $ventum->id_venta],
-                ['class' => 'side-nav-item'],
-            ) ?>
-            <?= $this->Form->postLink(
-                __('Eliminar'),
-                ['action' => 'delete', $ventum->id_venta],
-                [
-                    'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $ventum->id_venta),
-                    'class' => 'side-nav-item',
-                ],
-            ) ?>
+            <?php if ($canEdit) : ?>
+                <?= $this->Html->link(
+                    __('Editar'),
+                    ['action' => 'edit', $ventum->id_venta],
+                    ['class' => 'side-nav-item'],
+                ) ?>
+            <?php endif; ?>
+            <?php if ($canDelete) : ?>
+                <?= $this->Form->postLink(
+                    __('Eliminar'),
+                    ['action' => 'delete', $ventum->id_venta],
+                    [
+                        'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $ventum->id_venta),
+                        'class' => 'side-nav-item',
+                    ],
+                ) ?>
+            <?php endif; ?>
             <?= $this->Html->link(__('Listar'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('Nueva Venta'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
+            <?php if ($canAdd) : ?>
+                <?= $this->Html->link(__('Nueva Venta'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
+            <?php endif; ?>
         </div>
     </aside>
     <div class="column column-80">

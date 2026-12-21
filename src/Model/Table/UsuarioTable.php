@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Security\AccessControl;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
@@ -60,17 +61,20 @@ class UsuarioTable extends Table
         $validator
             ->scalar('contrasena')
             ->maxLength('contrasena', 255)
+            ->minLength('contrasena', 6, 'La contraseña debe tener al menos 6 caracteres.')
             ->requirePresence('contrasena', 'create')
-            ->notEmptyString('contrasena');
+            ->notEmptyString('contrasena', 'Ingresá una contraseña.', 'create')
+            ->allowEmptyString('contrasena', null, 'update');
 
         $validator
             ->scalar('rol')
             ->requirePresence('rol', 'create')
-            ->notEmptyString('rol');
+            ->notEmptyString('rol', 'Seleccioná un rol.')
+            ->inList('rol', AccessControl::roleKeys(), 'Seleccioná un rol válido.');
 
         $validator
             ->dateTime('fecha_creacion')
-            ->notEmptyDateTime('fecha_creacion');
+            ->allowEmptyDateTime('fecha_creacion');
 
         return $validator;
     }

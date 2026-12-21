@@ -75,6 +75,44 @@ bin/cake seed_test_data --count 10 --confirm
 
 ---
 
+## Autenticación, pantalla de bienvenida y control de roles
+
+Implementé una pantalla de bienvenida con inicio de sesión en `/login` y un esquema de autorización centralizado en `src/Security/AccessControl.php` para proteger el acceso al sistema y adaptar la interfaz según el perfil del usuario autenticado.
+
+### Seguridad y flujo de acceso
+
+- **Ingreso y cierre de sesión:** conecté `/login` (`Usuario::login`) como única ruta pública y `/logout` (`Usuario::logout`) exclusivamente por `POST` con protección CSRF. Al acceder a `/` sin sesión se redirige a `/login`, y si se intenta ingresar a un módulo protegido se redirige con el parámetro `redirect` validado como ruta interna relativa.
+- **Gestión de contraseñas y sesiones:** verifiqué credenciales con `password_verify()` (con soporte de `password_needs_rehash()`), cifré contraseñas automáticamente en la entidad `Usuario` evitando doble hash y oculté el campo `contrasena` en la serialización (`$_hidden`). Al iniciar sesión regenero el ID de sesión (`renew()`) y al salir la destruyo (`destroy()`).
+- **Auditoría en `log_acceso`:** registré automáticamente inicios de sesión exitosos, intentos fallidos (para usuarios existentes), cierres de sesión, accesos denegados y altas, ediciones o bajas de usuarios. Además vinculé `LogAcceso` con `Usuario` para mostrar el nombre y el rol en el historial.
+- **Interfaz adaptada:** creé un layout público dedicado (`templates/layout/auth.php`), mostré el usuario y rol en la barra superior del panel autenticado, filtré la navegación lateral y el dashboard por permisos y oculté las acciones y datos sensibles (como `precio_costo` o el botón **Eliminar**) cuando el rol no los tiene permitidos.
+- **Gestión de usuarios:** actualicé las vistas de `Usuario` para seleccionar el rol desde una lista desplegable, dejar la contraseña opcional al editar y evitar la auto-eliminación de la cuenta con sesión activa.
+
+### Permisos por tipo de usuario
+
+Amplié el campo `usuario.rol` mediante la migración `2026_12_21_170000_AddDepositoAndRrhhRoles.php` (y actualicé `config/schema/schemaFerreteria.sql`) para contemplar cuatro perfiles:
+
+| Rol | Alcance y permisos principales |
+| --- | --- |
+| **`ADMIN`** (Administrador) | Acceso total a ventas, detalle de ventas, productos (incluido `precio_costo`), compras, detalle de compras, solicitudes de compra, clientes, proveedores, cuentas corrientes y usuarios. En `LogAcceso` cuenta con acceso de solo lectura para preservar la auditoría. |
+| **`VENDEDOR`** (Vendedor) | Puede registrar y consultar ventas, ver detalle de ventas, consultar productos y stock (sin `precio_costo`), consultar y dar de alta clientes, ver cuentas corrientes y consultar solicitudes de compra pendientes. Sin acceso a compras, proveedores, usuarios ni logs. |
+| **`DEPOSITO`** (Depósito) | Puede ver, crear y editar productos (incluido `precio_costo`), solicitudes de compra, compras, detalle de compras y proveedores, **sin permisos de eliminación**. Sin acceso a ventas, clientes, cuentas corrientes, usuarios ni logs. |
+| **`RRHH`** (Recursos Humanos) | Destinado a la gestión de empleados de la ferretería. Por el momento accede solo al panel de inicio con un aviso de módulo en desarrollo y a la opción de cerrar sesión. |
+
+### Crear usuarios desde consola
+
+Incorporé el comando `create_user` para dar de alta cuentas iniciales con contraseña cifrada desde la terminal:
+
+```bash
+bin/cake create_user admin ADMIN
+bin/cake create_user vendedor1 VENDEDOR
+bin/cake create_user deposito1 DEPOSITO
+bin/cake create_user rrhh1 RRHH
+```
+
+> **Nota:** cuando la base ya estaba creada antes de incorporar `DEPOSITO` y `RRHH`, ejecuté primero `bin/cake migrations migrate` para actualizar el `ENUM` de la columna `usuario.rol`.
+
+---
+
 ## Referencias y recursos del esqueleto
 
 - **Aplicación de demostración:** consulté la rama [5.x-demo](https://github.com/cakephp/app/tree/5.x-demo) y su [README](https://github.com/cakephp/app/blob/5.x-demo/README.md) como referencia para migraciones de ejemplo y *seeders*.

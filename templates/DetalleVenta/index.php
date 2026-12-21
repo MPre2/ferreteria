@@ -2,10 +2,15 @@
 /**
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\DetalleVentum> $detalleVenta
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canEdit = AccessControl::canAccess($currentRole ?? null, 'DetalleVenta', 'edit');
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'DetalleVenta', 'delete');
 ?>
 <div class="detalleVenta index content">
-    <!-- <?= $this->Html->link(__('New Detalle Venta'), ['action' => 'add'], ['class' => 'button float-right']) ?> -->
     <h3><?= __('Detalle Venta') ?></h3>
     <div class="table-responsive">
         <table>
@@ -31,15 +36,19 @@
                     <td><?= $this->Number->format($detalleVentum->subtotal) ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('Ver'), ['action' => 'view', $detalleVentum->id_detalle_venta]) ?>
-                        <?= $this->Html->link(__('Editar'), ['action' => 'edit', $detalleVentum->id_detalle_venta]) ?>
-                        <?= $this->Form->postLink(
-                            __('Eliminar'),
-                            ['action' => 'delete', $detalleVentum->id_detalle_venta],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $detalleVentum->id_detalle_venta),
-                            ]
-                        ) ?>
+                        <?php if ($canEdit) : ?>
+                            <?= $this->Html->link(__('Editar'), ['action' => 'edit', $detalleVentum->id_detalle_venta]) ?>
+                        <?php endif; ?>
+                        <?php if ($canDelete) : ?>
+                            <?= $this->Form->postLink(
+                                __('Eliminar'),
+                                ['action' => 'delete', $detalleVentum->id_detalle_venta],
+                                [
+                                    'method' => 'delete',
+                                    'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $detalleVentum->id_detalle_venta),
+                                ]
+                            ) ?>
+                        <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

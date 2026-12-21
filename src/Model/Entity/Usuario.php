@@ -31,4 +31,30 @@ class Usuario extends Entity
         'rol' => true,
         'fecha_creacion' => true,
     ];
+
+    /**
+     * Fields excluded from JSON/array serialization.
+     *
+     * @var list<string>
+     */
+    protected array $_hidden = [
+        'contrasena',
+    ];
+
+    /**
+     * Hashes plain-text passwords before persisting while avoiding double-hashing.
+     */
+    protected function _setContrasena(?string $password): ?string
+    {
+        if ($password === null || $password === '') {
+            return null;
+        }
+
+        $info = password_get_info($password);
+        if (($info['algo'] ?? null) !== null) {
+            return $password;
+        }
+
+        return password_hash($password, PASSWORD_DEFAULT);
+    }
 }

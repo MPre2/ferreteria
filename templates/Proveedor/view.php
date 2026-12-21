@@ -2,14 +2,21 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Proveedor $proveedorEntity
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'Proveedor', 'delete');
 ?>
 <div class="row">
     <aside class="column">
         <div class="side-nav">
             <h4 class="heading"><?= __('Menu') ?></h4>
             <?= $this->Html->link(__('Edit Proveedor'), ['action' => 'edit', $proveedorEntity->id_proveedor], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Proveedor'), ['action' => 'delete', $proveedorEntity->id_proveedor], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $proveedorEntity->id_proveedor), 'class' => 'side-nav-item']) ?>
+            <?php if ($canDelete) : ?>
+                <?= $this->Form->postLink(__('Delete Proveedor'), ['action' => 'delete', $proveedorEntity->id_proveedor], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $proveedorEntity->id_proveedor), 'class' => 'side-nav-item']) ?>
+            <?php endif; ?>
             <?= $this->Html->link(__('List Proveedor'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
             <?= $this->Html->link(__('Nuevo Proveedor'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
         </div>

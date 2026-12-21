@@ -2,10 +2,19 @@
 /**
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\Cliente> $cliente
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canAdd = AccessControl::canAccess($currentRole ?? null, 'Cliente', 'add');
+$canEdit = AccessControl::canAccess($currentRole ?? null, 'Cliente', 'edit');
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'Cliente', 'delete');
 ?>
 <div class="cliente index content">
-    <?= $this->Html->link(__('Nuevo Cliente'), ['action' => 'add'], ['class' => 'button float-right']) ?>
+    <?php if ($canAdd) : ?>
+        <?= $this->Html->link(__('Nuevo Cliente'), ['action' => 'add'], ['class' => 'button float-right']) ?>
+    <?php endif; ?>
     <h3><?= __('Cliente') ?></h3>
     <div class="table-responsive">
         <table>
@@ -27,15 +36,19 @@
                     <td><?= h($clienteEntity->estado == 1 ? 'Activo' : 'Inactivo') ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('Ver'), ['action' => 'view', $clienteEntity->id_cliente]) ?>
-                        <?= $this->Html->link(__('Editar'), ['action' => 'edit', $clienteEntity->id_cliente]) ?>
-                        <?= $this->Form->postLink(
-                            __('Eliminar'),
-                            ['action' => 'delete', $clienteEntity->id_cliente],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $clienteEntity->id_cliente),
-                            ]
-                        ) ?>
+                        <?php if ($canEdit) : ?>
+                            <?= $this->Html->link(__('Editar'), ['action' => 'edit', $clienteEntity->id_cliente]) ?>
+                        <?php endif; ?>
+                        <?php if ($canDelete) : ?>
+                            <?= $this->Form->postLink(
+                                __('Eliminar'),
+                                ['action' => 'delete', $clienteEntity->id_cliente],
+                                [
+                                    'method' => 'delete',
+                                    'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $clienteEntity->id_cliente),
+                                ]
+                            ) ?>
+                        <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

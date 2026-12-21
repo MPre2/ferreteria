@@ -2,16 +2,29 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Cliente $clienteEntity
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canAdd = AccessControl::canAccess($currentRole ?? null, 'Cliente', 'add');
+$canEdit = AccessControl::canAccess($currentRole ?? null, 'Cliente', 'edit');
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'Cliente', 'delete');
 ?>
 <div class="row">
     <aside class="column">
         <div class="side-nav">
             <h4 class="heading"><?= __('Menu') ?></h4>
-            <?= $this->Html->link(__('Edit Cliente'), ['action' => 'edit', $clienteEntity->id_cliente], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Cliente'), ['action' => 'delete', $clienteEntity->id_cliente], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $clienteEntity->id_cliente), 'class' => 'side-nav-item']) ?>
+            <?php if ($canEdit) : ?>
+                <?= $this->Html->link(__('Edit Cliente'), ['action' => 'edit', $clienteEntity->id_cliente], ['class' => 'side-nav-item']) ?>
+            <?php endif; ?>
+            <?php if ($canDelete) : ?>
+                <?= $this->Form->postLink(__('Delete Cliente'), ['action' => 'delete', $clienteEntity->id_cliente], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $clienteEntity->id_cliente), 'class' => 'side-nav-item']) ?>
+            <?php endif; ?>
             <?= $this->Html->link(__('List Cliente'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('Nuevo Cliente'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
+            <?php if ($canAdd) : ?>
+                <?= $this->Html->link(__('Nuevo Cliente'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
+            <?php endif; ?>
         </div>
     </aside>
     <div class="column column-80">

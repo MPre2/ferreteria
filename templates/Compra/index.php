@@ -2,7 +2,12 @@
 /**
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\Compra> $compra
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'Compra', 'delete');
 ?>
 <div class="compra index content">
     <?= $this->Html->link(__('Nuevo Compra'), ['action' => 'add'], ['class' => 'button float-right']) ?>
@@ -30,14 +35,16 @@
                     <td class="actions">
                         <?= $this->Html->link(__('Ver'), ['action' => 'view', $compraEntity->id_compra]) ?>
                         <?= $this->Html->link(__('Editar'), ['action' => 'edit', $compraEntity->id_compra]) ?>
-                        <?= $this->Form->postLink(
-                            __('Eliminar'),
-                            ['action' => 'delete', $compraEntity->id_compra],
-                            [
-                                'method' => 'delete',
-                                'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $compraEntity->id_compra),
-                            ]
-                        ) ?>
+                        <?php if ($canDelete) : ?>
+                            <?= $this->Form->postLink(
+                                __('Eliminar'),
+                                ['action' => 'delete', $compraEntity->id_compra],
+                                [
+                                    'method' => 'delete',
+                                    'confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $compraEntity->id_compra),
+                                ]
+                            ) ?>
+                        <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

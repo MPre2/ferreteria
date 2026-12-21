@@ -40,6 +40,11 @@ class LogAccesoTable extends Table
         $this->setTable('log_acceso');
         $this->setDisplayField('accion');
         $this->setPrimaryKey('id_log');
+
+        $this->belongsTo('Usuario', [
+            'foreignKey' => 'id_usuario',
+            'joinType' => 'LEFT',
+        ]);
     }
 
     /**

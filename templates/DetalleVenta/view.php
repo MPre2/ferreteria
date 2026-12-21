@@ -2,16 +2,25 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\DetalleVentum $detalleVentum
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canEdit = AccessControl::canAccess($currentRole ?? null, 'DetalleVenta', 'edit');
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'DetalleVenta', 'delete');
 ?>
 <div class="row">
     <aside class="column">
         <div class="side-nav">
             <h4 class="heading"><?= __('Menu') ?></h4>
-            <?= $this->Html->link(__('Edit Detalle Venta'), ['action' => 'edit', $detalleVentum->id_detalle_venta], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Detalle Venta'), ['action' => 'delete', $detalleVentum->id_detalle_venta], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $detalleVentum->id_detalle_venta), 'class' => 'side-nav-item']) ?>
+            <?php if ($canEdit) : ?>
+                <?= $this->Html->link(__('Edit Detalle Venta'), ['action' => 'edit', $detalleVentum->id_detalle_venta], ['class' => 'side-nav-item']) ?>
+            <?php endif; ?>
+            <?php if ($canDelete) : ?>
+                <?= $this->Form->postLink(__('Delete Detalle Venta'), ['action' => 'delete', $detalleVentum->id_detalle_venta], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $detalleVentum->id_detalle_venta), 'class' => 'side-nav-item']) ?>
+            <?php endif; ?>
             <?= $this->Html->link(__('List Detalle Venta'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-           <!--  <?= $this->Html->link(__('New Detalle Venta'), ['action' => 'add'], ['class' => 'side-nav-item']) ?> -->
         </div>
     </aside>
     <div class="column column-80">

@@ -2,14 +2,21 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Compra $compraEntity
+ * @var string|null $currentRole
  */
+
+use App\Security\AccessControl;
+
+$canDelete = AccessControl::canAccess($currentRole ?? null, 'Compra', 'delete');
 ?>
 <div class="row">
     <aside class="column">
         <div class="side-nav">
             <h4 class="heading"><?= __('Menu') ?></h4>
             <?= $this->Html->link(__('Edit Compra'), ['action' => 'edit', $compraEntity->id_compra], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Compra'), ['action' => 'delete', $compraEntity->id_compra], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $compraEntity->id_compra), 'class' => 'side-nav-item']) ?>
+            <?php if ($canDelete) : ?>
+                <?= $this->Form->postLink(__('Delete Compra'), ['action' => 'delete', $compraEntity->id_compra], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $compraEntity->id_compra), 'class' => 'side-nav-item']) ?>
+            <?php endif; ?>
             <?= $this->Html->link(__('List Compra'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
             <?= $this->Html->link(__('Nuevo Compra'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
         </div>

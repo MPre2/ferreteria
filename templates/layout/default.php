@@ -1,9 +1,16 @@
 <?php
 /**
  * @var \App\View\AppView $this
+ * @var array{id_usuario: int, nombre_usuario: string, rol: string}|null $currentUser
+ * @var string|null $currentRole
+ * @var string $currentRoleLabel
  */
 
+use App\Security\AccessControl;
+
 $currentController = (string)$this->getRequest()->getParam('controller');
+$currentRole = $currentRole ?? ($currentUser['rol'] ?? null);
+$currentRoleLabel = $currentRoleLabel ?? AccessControl::roleLabel($currentRole);
 $navigation = [
     [
         'label' => 'Inicio',
@@ -41,23 +48,6 @@ $navigation = [
         'icon' => '!',
         'group' => 'MOVIMIENTOS',
     ],
-    /*
-    NO SE TOMAN PARA LA VISTA YA QUE SON CONSIDERADOS DENTRO DE CADA UNA DE SUS CATEGORIAS, VENTAS->DETALLE VENTA Y COMPRA->DETALLE COMPRA
-    */
-    /*[
-        'label' => 'Detalle de ventas',
-        'controller' => 'DetalleVenta',
-        'action' => 'index',
-        'icon' => '◷',
-        'group' => 'MOVIMIENTOS',
-    ],
-    [
-        'label' => 'Detalle de compras',
-        'controller' => 'DetalleCompra',
-        'action' => 'index',
-        'icon' => '◴',
-        'group' => 'MOVIMIENTOS',
-    ],*/
     [
         'label' => 'Clientes',
         'controller' => 'Cliente',
@@ -95,7 +85,15 @@ $navigation = [
     ],
 ];
 
+$visibleNavigation = array_values(array_filter(
+    $navigation,
+    static fn(array $item): bool => AccessControl::canAccess($currentRole, $item['controller'], $item['action']),
+));
+
 $cakeDescription = 'Sandra Bulon | Gestión de ferretería';
+$userName = $currentUser['nombre_usuario'] ?? null;
+$userInitial = $userName !== null && $userName !== '' ? mb_strtoupper(mb_substr($userName, 0, 1)) : 'U';
+$roleClass = strtolower((string)$currentRole);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -123,7 +121,7 @@ $cakeDescription = 'Sandra Bulon | Gestión de ferretería';
 
             <nav class="side-navigation">
                 <?php $lastGroup = null; ?>
-                <?php foreach ($navigation as $item) : ?>
+                <?php foreach ($visibleNavigation as $item) : ?>
                     <?php if ($item['group'] !== $lastGroup) : ?>
                         <p class="nav-group"><?= h($item['group']) ?></p>
                         <?php $lastGroup = $item['group']; ?>
@@ -156,9 +154,35 @@ $cakeDescription = 'Sandra Bulon | Gestión de ferretería';
             <header class="topbar">
                 <div>
                     <p class="topbar-kicker">SANDRA BULON</p>
-                    <p class="topbar-context">Gestión de ferretería</p>
+                    <p class="topbar-context">
+                        <?= h(match (strtoupper((string)$currentRole)) {
+                            AccessControl::ROLE_ADMIN => 'Panel de administración',
+                            AccessControl::ROLE_VENDEDOR => 'Panel de ventas y consultas',
+                            AccessControl::ROLE_DEPOSITO => 'Panel de depósito y stock',
+                            AccessControl::ROLE_RRHH => 'Panel de recursos humanos',
+                            default => 'Gestión de ferretería',
+                        }) ?>
+                    </p>
                 </div>
-                <span class="topbar-status">Panel de administración</span>
+                <div class="topbar-right">
+                    <?php if ($currentUser !== null) : ?>
+                        <div class="topbar-user" aria-label="Usuario con sesión iniciada">
+                            <span class="user-avatar" aria-hidden="true"><?= h($userInitial) ?></span>
+                            <div class="user-meta">
+                                <strong><?= h($userName) ?></strong>
+                                <span class="role-pill role-pill-<?= h($roleClass) ?>"><?= h($currentRoleLabel) ?></span>
+                            </div>
+                        </div>
+                        <?= $this->Form->postLink(
+                            'Cerrar sesión',
+                            ['controller' => 'Usuario', 'action' => 'logout'],
+                            [
+                                'class' => 'logout-button',
+                                'confirm' => '¿Querés cerrar tu sesión actual?',
+                            ],
+                        ) ?>
+                    <?php endif; ?>
+                </div>
             </header>
             <div class="main-content">
                 <?= $this->Flash->render() ?>

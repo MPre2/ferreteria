@@ -47,11 +47,11 @@ class DetalleCompraController extends AppController
         if ($this->request->is('post')) {
             $detalleCompraEntity = $this->DetalleCompra->patchEntity($detalleCompraEntity, $this->request->getData());
             if ($this->DetalleCompra->save($detalleCompraEntity)) {
-                $this->Flash->success(__('The detalle compra has been saved.'));
+                $this->Flash->success(__('El detalle de compra se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The detalle compra could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el detalle de compra. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('detalleCompraEntity'));
     }
@@ -69,11 +69,11 @@ class DetalleCompraController extends AppController
         if ($this->request->is(['patch', 'post', 'put'])) {
             $detalleCompraEntity = $this->DetalleCompra->patchEntity($detalleCompraEntity, $this->request->getData());
             if ($this->DetalleCompra->save($detalleCompraEntity)) {
-                $this->Flash->success(__('The detalle compra has been saved.'));
+                $this->Flash->success(__('El detalle de compra se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The detalle compra could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el detalle de compra. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('detalleCompraEntity'));
     }
@@ -90,9 +90,9 @@ class DetalleCompraController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $detalleCompraEntity = $this->DetalleCompra->get($id);
         if ($this->DetalleCompra->delete($detalleCompraEntity)) {
-            $this->Flash->success(__('The detalle compra has been deleted.'));
+            $this->Flash->success(__('El detalle de compra fue eliminado correctamente.'));
         } else {
-            $this->Flash->error(__('The detalle compra could not be deleted. Please, try again.'));
+            $this->Flash->error(__('No se pudo eliminar el detalle de compra. Por favor, intentá nuevamente.'));
         }
 
         return $this->redirect(['action' => 'index']);

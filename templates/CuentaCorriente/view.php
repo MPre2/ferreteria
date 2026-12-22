@@ -16,12 +16,12 @@ $canDelete = AccessControl::canAccess($currentRole ?? null, 'CuentaCorriente', '
         <div class="side-nav">
             <h4 class="heading"><?= __('Menu') ?></h4>
             <?php if ($canEdit) : ?>
-                <?= $this->Html->link(__('Edit Cuenta Corriente'), ['action' => 'edit', $cuentaCorrienteEntity->id_movimiento_cc], ['class' => 'side-nav-item']) ?>
+                <?= $this->Html->link(__('Editar cuenta corriente'), ['action' => 'edit', $cuentaCorrienteEntity->id_movimiento_cc], ['class' => 'side-nav-item']) ?>
             <?php endif; ?>
             <?php if ($canDelete) : ?>
-                <?= $this->Form->postLink(__('Delete Cuenta Corriente'), ['action' => 'delete', $cuentaCorrienteEntity->id_movimiento_cc], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $cuentaCorrienteEntity->id_movimiento_cc), 'class' => 'side-nav-item']) ?>
+                <?= $this->Form->postLink(__('Eliminar cuenta corriente'), ['action' => 'delete', $cuentaCorrienteEntity->id_movimiento_cc], ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $cuentaCorrienteEntity->id_movimiento_cc), 'class' => 'side-nav-item']) ?>
             <?php endif; ?>
-            <?= $this->Html->link(__('List Cuenta Corriente'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+            <?= $this->Html->link(__('Listar cuentas corrientes'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
             <?php if ($canAdd) : ?>
                 <?= $this->Html->link(__('Nueva Cuenta Corriente'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
             <?php endif; ?>

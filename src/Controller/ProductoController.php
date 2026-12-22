@@ -47,11 +47,11 @@ class ProductoController extends AppController
         if ($this->request->is('post')) {
             $productoEntity = $this->Producto->patchEntity($productoEntity, $this->request->getData());
             if ($this->Producto->save($productoEntity)) {
-                $this->Flash->success(__('The producto has been saved.'));
+                $this->Flash->success(__('El producto se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The producto could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el producto. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('productoEntity'));
     }
@@ -69,11 +69,11 @@ class ProductoController extends AppController
         if ($this->request->is(['patch', 'post', 'put'])) {
             $productoEntity = $this->Producto->patchEntity($productoEntity, $this->request->getData());
             if ($this->Producto->save($productoEntity)) {
-                $this->Flash->success(__('The producto has been saved.'));
+                $this->Flash->success(__('El producto se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The producto could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el producto. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('productoEntity'));
     }
@@ -90,9 +90,9 @@ class ProductoController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $productoEntity = $this->Producto->get($id);
         if ($this->Producto->delete($productoEntity)) {
-            $this->Flash->success(__('The producto has been deleted.'));
+            $this->Flash->success(__('El producto fue eliminado correctamente.'));
         } else {
-            $this->Flash->error(__('The producto could not be deleted. Please, try again.'));
+            $this->Flash->error(__('No se pudo eliminar el producto. Por favor, intentá nuevamente.'));
         }
 
         return $this->redirect(['action' => 'index']);

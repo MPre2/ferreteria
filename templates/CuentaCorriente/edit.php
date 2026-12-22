@@ -13,14 +13,14 @@
                 ['action' => 'delete', $cuentaCorrienteEntity->id_movimiento_cc],
                 ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $cuentaCorrienteEntity->id_movimiento_cc), 'class' => 'side-nav-item']
             ) ?>
-            <?= $this->Html->link(__('List Cuenta Corriente'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+            <?= $this->Html->link(__('Listar cuentas corrientes'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
         </div>
     </aside>
     <div class="column column-80">
         <div class="cuentaCorriente form content">
             <?= $this->Form->create($cuentaCorrienteEntity) ?>
             <fieldset>
-                <legend><?= __('Edit Cuenta Corriente') ?></legend>
+                <legend><?= __('Editar cuenta corriente') ?></legend>
                 <?php
                     echo $this->Form->control('id_cliente');
                     echo $this->Form->control('fecha_hora');

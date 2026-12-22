@@ -51,11 +51,11 @@ class CompraController extends AppController
         if ($this->request->is('post')) {
             $compraEntity = $this->Compra->patchEntity($compraEntity, $this->request->getData());
             if ($this->Compra->save($compraEntity)) {
-                $this->Flash->success(__('The compra has been saved.'));
+                $this->Flash->success(__('La compra se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The compra could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar la compra. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('compraEntity'));
     }
@@ -73,11 +73,11 @@ class CompraController extends AppController
         if ($this->request->is(['patch', 'post', 'put'])) {
             $compraEntity = $this->Compra->patchEntity($compraEntity, $this->request->getData());
             if ($this->Compra->save($compraEntity)) {
-                $this->Flash->success(__('The compra has been saved.'));
+                $this->Flash->success(__('La compra se guardó correctamente.'));
 
             return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The compra could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar la compra. Por favor, intentá nuevamente.'));
         }
 
         $proveedores = $this->Compra->Proveedor->find('list', [
@@ -100,9 +100,9 @@ class CompraController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $compraEntity = $this->Compra->get($id);
         if ($this->Compra->delete($compraEntity)) {
-            $this->Flash->success(__('The compra has been deleted.'));
+            $this->Flash->success(__('La compra fue eliminada correctamente.'));
         } else {
-            $this->Flash->error(__('The compra could not be deleted. Please, try again.'));
+            $this->Flash->error(__('No se pudo eliminar la compra. Por favor, intentá nuevamente.'));
         }
 
         return $this->redirect(['action' => 'index']);

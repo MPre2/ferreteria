@@ -10,7 +10,7 @@ use App\Security\AccessControl;
 $canDelete = AccessControl::canAccess($currentRole ?? null, 'Compra', 'delete');
 ?>
 <div class="compra index content">
-    <?= $this->Html->link(__('Nuevo Compra'), ['action' => 'add'], ['class' => 'button float-right']) ?>
+    <?= $this->Html->link(__('Nueva Compra'), ['action' => 'add'], ['class' => 'button float-right']) ?>
     <h3><?= __('Compra') ?></h3>
     <div class="table-responsive">
         <table>

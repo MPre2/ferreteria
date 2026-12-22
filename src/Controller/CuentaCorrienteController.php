@@ -52,11 +52,11 @@ class CuentaCorrienteController extends AppController
         if ($this->request->is('post')) {
             $cuentaCorrienteEntity = $this->CuentaCorriente->patchEntity($cuentaCorrienteEntity, $this->request->getData());
             if ($this->CuentaCorriente->save($cuentaCorrienteEntity)) {
-                $this->Flash->success(__('The cuenta corriente has been saved.'));
+                $this->Flash->success(__('El movimiento de cuenta corriente se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The cuenta corriente could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el movimiento de cuenta corriente. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('cuentaCorrienteEntity'));
     }
@@ -74,11 +74,11 @@ class CuentaCorrienteController extends AppController
         if ($this->request->is(['patch', 'post', 'put'])) {
             $cuentaCorrienteEntity = $this->CuentaCorriente->patchEntity($cuentaCorrienteEntity, $this->request->getData());
             if ($this->CuentaCorriente->save($cuentaCorrienteEntity)) {
-                $this->Flash->success(__('The cuenta corriente has been saved.'));
+                $this->Flash->success(__('El movimiento de cuenta corriente se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The cuenta corriente could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el movimiento de cuenta corriente. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('cuentaCorrienteEntity'));
     }
@@ -95,9 +95,9 @@ class CuentaCorrienteController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $cuentaCorrienteEntity = $this->CuentaCorriente->get($id);
         if ($this->CuentaCorriente->delete($cuentaCorrienteEntity)) {
-            $this->Flash->success(__('The cuenta corriente has been deleted.'));
+            $this->Flash->success(__('El movimiento de cuenta corriente fue eliminado correctamente.'));
         } else {
-            $this->Flash->error(__('The cuenta corriente could not be deleted. Please, try again.'));
+            $this->Flash->error(__('No se pudo eliminar el movimiento de cuenta corriente. Por favor, intentá nuevamente.'));
         }
 
         return $this->redirect(['action' => 'index']);

@@ -20,14 +20,14 @@ $canDelete = AccessControl::canAccess($currentRole ?? null, 'Compra', 'delete');
                     ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $compraEntity->id_compra), 'class' => 'side-nav-item']
                 ) ?>
             <?php endif; ?>
-            <?= $this->Html->link(__('List Compra'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+            <?= $this->Html->link(__('Listar compras'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
         </div>
     </aside>
     <div class="column column-80">
         <div class="compra form content">
             <?= $this->Form->create($compraEntity) ?>
             <fieldset>
-                <legend><?= __('Edit Compra') ?></legend>
+                <legend><?= __('Editar compra') ?></legend>
                 <?php                
                     echo $this->Form->control('id_proveedor', [
                         'options' => $proveedores,

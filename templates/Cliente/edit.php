@@ -13,14 +13,14 @@
                 ['action' => 'delete', $clienteEntity->id_cliente],
                 ['confirm' => __('Esta seguro que desea eliminar? Esta accion no se puede revertir', $clienteEntity->id_cliente), 'class' => 'side-nav-item']
             ) ?>
-            <?= $this->Html->link(__('List Cliente'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+            <?= $this->Html->link(__('Listar clientes'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
         </div>
     </aside>
     <div class="column column-80">
         <div class="cliente form content">
             <?= $this->Form->create($clienteEntity) ?>
             <fieldset>
-                <legend><?= __('Edit Cliente') ?></legend>
+                <legend><?= __('Editar cliente') ?></legend>
                 <?php
                     echo $this->Form->control('razon_social');
                     echo $this->Form->control('cuit_cuil');

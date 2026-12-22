@@ -49,11 +49,11 @@ class LogAccesoController extends AppController
         if ($this->request->is('post')) {
             $logAccesoEntity = $this->LogAcceso->patchEntity($logAccesoEntity, $this->request->getData());
             if ($this->LogAcceso->save($logAccesoEntity)) {
-                $this->Flash->success(__('The log acceso has been saved.'));
+                $this->Flash->success(__('El registro de acceso se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The log acceso could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el registro de acceso. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('logAccesoEntity'));
     }
@@ -71,11 +71,11 @@ class LogAccesoController extends AppController
         if ($this->request->is(['patch', 'post', 'put'])) {
             $logAccesoEntity = $this->LogAcceso->patchEntity($logAccesoEntity, $this->request->getData());
             if ($this->LogAcceso->save($logAccesoEntity)) {
-                $this->Flash->success(__('The log acceso has been saved.'));
+                $this->Flash->success(__('El registro de acceso se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The log acceso could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el registro de acceso. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('logAccesoEntity'));
     }
@@ -92,9 +92,9 @@ class LogAccesoController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $logAccesoEntity = $this->LogAcceso->get($id);
         if ($this->LogAcceso->delete($logAccesoEntity)) {
-            $this->Flash->success(__('The log acceso has been deleted.'));
+            $this->Flash->success(__('El registro de acceso fue eliminado correctamente.'));
         } else {
-            $this->Flash->error(__('The log acceso could not be deleted. Please, try again.'));
+            $this->Flash->error(__('No se pudo eliminar el registro de acceso. Por favor, intentá nuevamente.'));
         }
 
         return $this->redirect(['action' => 'index']);

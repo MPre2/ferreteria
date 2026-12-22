@@ -47,11 +47,11 @@ class ProveedorController extends AppController
         if ($this->request->is('post')) {
             $proveedorEntity = $this->Proveedor->patchEntity($proveedorEntity, $this->request->getData());
             if ($this->Proveedor->save($proveedorEntity)) {
-                $this->Flash->success(__('The proveedor has been saved.'));
+                $this->Flash->success(__('El proveedor se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The proveedor could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el proveedor. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('proveedorEntity'));
     }
@@ -69,11 +69,11 @@ class ProveedorController extends AppController
         if ($this->request->is(['patch', 'post', 'put'])) {
             $proveedorEntity = $this->Proveedor->patchEntity($proveedorEntity, $this->request->getData());
             if ($this->Proveedor->save($proveedorEntity)) {
-                $this->Flash->success(__('The proveedor has been saved.'));
+                $this->Flash->success(__('El proveedor se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The proveedor could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el proveedor. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('proveedorEntity'));
     }
@@ -90,9 +90,9 @@ class ProveedorController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $proveedorEntity = $this->Proveedor->get($id);
         if ($this->Proveedor->delete($proveedorEntity)) {
-            $this->Flash->success(__('The proveedor has been deleted.'));
+            $this->Flash->success(__('El proveedor fue eliminado correctamente.'));
         } else {
-            $this->Flash->error(__('The proveedor could not be deleted. Please, try again.'));
+            $this->Flash->error(__('No se pudo eliminar el proveedor. Por favor, intentá nuevamente.'));
         }
 
         return $this->redirect(['action' => 'index']);

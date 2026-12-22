@@ -47,11 +47,11 @@ class ClienteController extends AppController
         if ($this->request->is('post')) {
             $clienteEntity = $this->Cliente->patchEntity($clienteEntity, $this->request->getData());
             if ($this->Cliente->save($clienteEntity)) {
-                $this->Flash->success(__('The cliente has been saved.'));
+                $this->Flash->success(__('El cliente se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The cliente could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el cliente. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('clienteEntity'));
     }
@@ -69,11 +69,11 @@ class ClienteController extends AppController
         if ($this->request->is(['patch', 'post', 'put'])) {
             $clienteEntity = $this->Cliente->patchEntity($clienteEntity, $this->request->getData());
             if ($this->Cliente->save($clienteEntity)) {
-                $this->Flash->success(__('The cliente has been saved.'));
+                $this->Flash->success(__('El cliente se guardó correctamente.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The cliente could not be saved. Please, try again.'));
+            $this->Flash->error(__('No se pudo guardar el cliente. Por favor, intentá nuevamente.'));
         }
         $this->set(compact('clienteEntity'));
     }
@@ -90,9 +90,9 @@ class ClienteController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $clienteEntity = $this->Cliente->get($id);
         if ($this->Cliente->delete($clienteEntity)) {
-            $this->Flash->success(__('The cliente has been deleted.'));
+            $this->Flash->success(__('El cliente fue eliminado correctamente.'));
         } else {
-            $this->Flash->error(__('The cliente could not be deleted. Please, try again.'));
+            $this->Flash->error(__('No se pudo eliminar el cliente. Por favor, intentá nuevamente.'));
         }
 
         return $this->redirect(['action' => 'index']);

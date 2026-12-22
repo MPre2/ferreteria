@@ -190,7 +190,7 @@ $roleClass = strtolower((string)$currentRole);
             </div>
             <footer class="app-footer">
                 <span>Sandra Bulon</span>
-                <span>Gestión simple para el día a día</span>
+                <span>Gestión simple para el día a día - BGP Group</span>
             </footer>
         </main>
     </div>

@@ -70,7 +70,7 @@ $this->assign('title', 'Bienvenida e inicio de sesión');
         </div>
 
         <footer class="auth-hero-footer">
-            <span>Sandra Bulon · Ferretería</span>
+            <span>Sandra Bulon · Ferretería - BGP Group</span>
             <span>Acceso exclusivo para personal autorizado</span>
         </footer>
     </section>

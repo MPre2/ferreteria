@@ -89,7 +89,7 @@ Implementé una pantalla de bienvenida con inicio de sesión en `/login` y un es
 
 ### Permisos por tipo de usuario
 
-Amplié el campo `usuario.rol` mediante la migración `2026_12_21_170000_AddDepositoAndRrhhRoles.php` (y actualicé `config/schema/schemaFerreteria.sql`) para contemplar cuatro perfiles:
+Amplié el campo `usuario.rol` mediante la migración `addDepositoAndRrhhRoles.php` (y actualicé `config/schema/schemaFerreteria.sql`) para contemplar cuatro perfiles:
 
 | Rol | Alcance y permisos principales |
 | --- | --- |

@@ -9,7 +9,7 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Compra Model
+ * Modelo Compra.
  *
  * @method \App\Model\Entity\Compra newEmptyEntity()
  * @method \App\Model\Entity\Compra newEntity(array $data, array $options = [])
@@ -28,9 +28,9 @@ use Cake\Validation\Validator;
 class CompraTable extends Table
 {
     /**
-     * Initialize method
+     * Inicialización de la tabla.
      *
-     * @param array<string, mixed> $config The configuration for the Table.
+     * @param array<string, mixed> $config Configuración de la tabla.
      * @return void
      */
     public function initialize(array $config): void
@@ -51,9 +51,9 @@ class CompraTable extends Table
     }
 
     /**
-     * Default validation rules.
+     * Reglas de validación por defecto.
      *
-     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @param \Cake\Validation\Validator $validator Instancia del validador.
      * @return \Cake\Validation\Validator
      */
     public function validationDefault(Validator $validator): Validator

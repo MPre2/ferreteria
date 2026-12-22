@@ -10,7 +10,7 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * Cliente Model
+ * Modelo Cliente.
  *
  * @method \App\Model\Entity\Cliente newEmptyEntity()
  * @method \App\Model\Entity\Cliente newEntity(array $data, array $options = [])
@@ -29,9 +29,9 @@ use Cake\Validation\Validator;
 class ClienteTable extends Table
 {
     /**
-     * Initialize method
+     * Inicialización de la tabla.
      *
-     * @param array<string, mixed> $config The configuration for the Table.
+     * @param array<string, mixed> $config Configuración de la tabla.
      * @return void
      */
     public function initialize(array $config): void
@@ -44,9 +44,9 @@ class ClienteTable extends Table
     }
 
     /**
-     * Default validation rules.
+     * Reglas de validación por defecto.
      *
-     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @param \Cake\Validation\Validator $validator Instancia del validador.
      * @return \Cake\Validation\Validator
      */
     public function validationDefault(Validator $validator): Validator

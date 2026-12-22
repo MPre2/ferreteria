@@ -4,16 +4,16 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Compra Controller
+ * Controlador de compras.
  *
  * @property \App\Model\Table\CompraTable $Compra
  */
 class CompraController extends AppController
 {
     /**
-     * Index method
+     * Listado de compras.
      *
-     * @return \Cake\Http\Response|null|void Renders view
+     * @return \Cake\Http\Response|null|void Muestra la vista.
      */
     public function index()
     {
@@ -25,11 +25,11 @@ class CompraController extends AppController
     }
 
     /**
-     * View method
+     * Detalle de una compra.
      *
-     * @param string|null $id Compra id.
-     * @return \Cake\Http\Response|null|void Renders view
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID de la compra.
+     * @return \Cake\Http\Response|null|void Muestra la vista.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
    public function view($id = null)
     {
@@ -41,9 +41,9 @@ class CompraController extends AppController
     }
     
     /**
-     * Add method
+     * Alta de una compra.
      *
-     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
      */
     public function add()
     {
@@ -61,11 +61,11 @@ class CompraController extends AppController
     }
 
     /**
-     * Edit method
+     * Edición de una compra.
      *
-     * @param string|null $id Compra id.
-     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID de la compra.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function edit($id = null)
     {
@@ -89,11 +89,11 @@ class CompraController extends AppController
     }
 
     /**
-     * Delete method
+     * Baja de una compra.
      *
-     * @param string|null $id Compra id.
-     * @return \Cake\Http\Response|null Redirects to index.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID de la compra.
+     * @return \Cake\Http\Response|null Redirige al listado.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function delete($id = null)
     {

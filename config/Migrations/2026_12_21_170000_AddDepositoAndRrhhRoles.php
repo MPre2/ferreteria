@@ -6,7 +6,7 @@ use Migrations\BaseMigration;
 class AddDepositoAndRrhhRoles extends BaseMigration
 {
     /**
-     * Extends usuario.rol ENUM with DEPOSITO and RRHH on MySQL.
+     * Amplía el ENUM de usuario.rol con DEPOSITO y RRHH en MySQL.
      */
     public function up(): void
     {
@@ -18,7 +18,7 @@ class AddDepositoAndRrhhRoles extends BaseMigration
     }
 
     /**
-     * Reverts usuario.rol ENUM back to ADMIN and VENDEDOR on MySQL.
+     * Revierte el ENUM de usuario.rol a ADMIN y VENDEDOR en MySQL.
      */
     public function down(): void
     {

@@ -6,7 +6,7 @@ use Migrations\BaseMigration;
 class AddSaleReferenceAndPurchaseRequests extends BaseMigration
 {
     /**
-     * Add internal sale references and purchase-request storage.
+     * Agrega referencias internas a ventas y la tabla de solicitudes de compra.
      *
      * @return void
      */

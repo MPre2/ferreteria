@@ -7,7 +7,7 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * DetalleCompra Model
+ * Modelo DetalleCompra.
  *
  * @method \App\Model\Entity\DetalleCompra newEmptyEntity()
  * @method \App\Model\Entity\DetalleCompra newEntity(array $data, array $options = [])
@@ -26,9 +26,9 @@ use Cake\Validation\Validator;
 class DetalleCompraTable extends Table
 {
     /**
-     * Initialize method
+     * Inicialización de la tabla.
      *
-     * @param array<string, mixed> $config The configuration for the Table.
+     * @param array<string, mixed> $config Configuración de la tabla.
      * @return void
      */
     public function initialize(array $config): void
@@ -36,7 +36,7 @@ class DetalleCompraTable extends Table
         parent::initialize($config);
 
         $this->setTable('detalle_compra');
-        $this->setPrimaryKey('id_detalle_compra'); // Adjust to your primary key
+        $this->setPrimaryKey('id_detalle_compra'); // Clave primaria de la tabla
 
         $this->belongsTo('Compra', [
             'foreignKey' => 'id_compra',
@@ -50,9 +50,9 @@ class DetalleCompraTable extends Table
     }
 
     /**
-     * Default validation rules.
+     * Reglas de validación por defecto.
      *
-     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @param \Cake\Validation\Validator $validator Instancia del validador.
      * @return \Cake\Validation\Validator
      */
     public function validationDefault(Validator $validator): Validator

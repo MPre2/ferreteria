@@ -4,16 +4,16 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Proveedor Controller
+ * Controlador de proveedores.
  *
  * @property \App\Model\Table\ProveedorTable $Proveedor
  */
 class ProveedorController extends AppController
 {
     /**
-     * Index method
+     * Listado de proveedores.
      *
-     * @return \Cake\Http\Response|null|void Renders view
+     * @return \Cake\Http\Response|null|void Muestra la vista.
      */
     public function index()
     {
@@ -24,11 +24,11 @@ class ProveedorController extends AppController
     }
 
     /**
-     * View method
+     * Detalle de un proveedor.
      *
-     * @param string|null $id Proveedor id.
-     * @return \Cake\Http\Response|null|void Renders view
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del proveedor.
+     * @return \Cake\Http\Response|null|void Muestra la vista.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function view($id = null)
     {
@@ -37,9 +37,9 @@ class ProveedorController extends AppController
     }
 
     /**
-     * Add method
+     * Alta de un proveedor.
      *
-     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
      */
     public function add()
     {
@@ -57,11 +57,11 @@ class ProveedorController extends AppController
     }
 
     /**
-     * Edit method
+     * Edición de un proveedor.
      *
-     * @param string|null $id Proveedor id.
-     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del proveedor.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function edit($id = null)
     {
@@ -79,11 +79,11 @@ class ProveedorController extends AppController
     }
 
     /**
-     * Delete method
+     * Baja de un proveedor.
      *
-     * @param string|null $id Proveedor id.
-     * @return \Cake\Http\Response|null Redirects to index.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del proveedor.
+     * @return \Cake\Http\Response|null Redirige al listado.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function delete($id = null)
     {

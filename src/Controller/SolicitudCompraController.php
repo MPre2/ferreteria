@@ -14,7 +14,7 @@ use DateTimeImmutable;
 class SolicitudCompraController extends AppController
 {
     /**
-     * List generated purchase requests.
+     * Lista las solicitudes de compra pendientes generadas por stock mínimo.
      *
      * @return \Cake\Http\Response|null|void
      */
@@ -30,9 +30,9 @@ class SolicitudCompraController extends AppController
     }
 
     /**
-     * Update a request quantity or mark it as attended.
+     * Actualiza la cantidad de una solicitud o la marca como atendida registrando la compra.
      *
-     * @param string|null $id Request identifier.
+     * @param string|null $id Identificador de la solicitud.
      * @return \Cake\Http\Response|null|void
      */
     public function edit(?string $id = null)
@@ -186,9 +186,9 @@ class SolicitudCompraController extends AppController
     }
 
     /**
-     * Parse the local date-time value from the purchase form.
+     * Convierte la fecha y hora local enviada desde el formulario de compra.
      *
-     * @param mixed $fecha Submitted date value.
+     * @param mixed $fecha Valor de fecha enviado.
      * @return string
      */
     private function parseFechaEmision(mixed $fecha): string

@@ -364,9 +364,9 @@ class VentaController extends AppController
     /**
      * Método para editar una venta (Adaptado para transacciones, stock y cuenta corriente)
      *
-     * @param string|null $id Ventum id.
-     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID de la venta.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function edit($id = null)
     {
@@ -509,11 +509,11 @@ class VentaController extends AppController
     }
 
     /**
-     * Delete method (Adaptado para revertir stock y cuenta corriente)
+     * Elimina una venta revirtiendo el stock y la cuenta corriente cuando corresponde.
      *
-     * @param string|null $id Ventum id.
-     * @return \Cake\Http\Response|null Redirects to index.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID de la venta.
+     * @return \Cake\Http\Response|null Redirige al listado.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function delete($id = null)
     {

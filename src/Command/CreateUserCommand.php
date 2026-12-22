@@ -10,12 +10,12 @@ use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
 
 /**
- * Creates or updates a system user with a safely hashed password.
+ * Crea un usuario del sistema con contraseña cifrada.
  */
 class CreateUserCommand extends Command
 {
     /**
-     * Defines CLI arguments and options.
+     * Define los argumentos y opciones de línea de comandos.
      */
     protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
@@ -37,7 +37,7 @@ class CreateUserCommand extends Command
     }
 
     /**
-     * Executes user creation.
+     * Ejecuta el alta del usuario.
      */
     public function execute(Arguments $args, ConsoleIo $io): ?int
     {

@@ -7,7 +7,7 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * SolicitudCompra Model
+ * Modelo SolicitudCompra.
  *
  * @method \App\Model\Entity\SolicitudCompra newEmptyEntity()
  * @method \App\Model\Entity\SolicitudCompra newEntity(array $data, array $options = [])
@@ -15,9 +15,9 @@ use Cake\Validation\Validator;
 class SolicitudCompraTable extends Table
 {
     /**
-     * Configure table and associations.
+     * Configura la tabla y sus asociaciones.
      *
-     * @param array<string, mixed> $config Table configuration.
+     * @param array<string, mixed> $config Configuración de la tabla.
      * @return void
      */
     public function initialize(array $config): void
@@ -31,9 +31,9 @@ class SolicitudCompraTable extends Table
     }
 
     /**
-     * Validate editable request fields.
+     * Valida los campos editables de una solicitud.
      *
-     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @param \Cake\Validation\Validator $validator Instancia del validador.
      * @return \Cake\Validation\Validator
      */
     public function validationDefault(Validator $validator): Validator

@@ -15,7 +15,7 @@ use Faker\Generator;
 class SeedTestDataCommand extends Command
 {
     /**
-     * Defines the seed count and explicit confirmation options.
+     * Define la cantidad de registros y las opciones de confirmación explícita.
      */
     protected function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
     {
@@ -33,7 +33,7 @@ class SeedTestDataCommand extends Command
     }
 
     /**
-     * Adds related Faker records to the configured default datasource.
+     * Inserta registros relacionados generados con Faker en la fuente de datos por defecto.
      */
     public function execute(Arguments $args, ConsoleIo $io): ?int
     {
@@ -205,7 +205,7 @@ class SeedTestDataCommand extends Command
     }
 
     /**
-     * Creates and persists one entity, failing when its data is invalid.
+     * Crea y guarda una entidad, fallando si los datos no son válidos.
      *
      * @param array<string, mixed> $data
      */
@@ -218,7 +218,7 @@ class SeedTestDataCommand extends Command
     }
 
     /**
-     * Generates a barcode not already present in the database.
+     * Genera un código de barras que no exista previamente en la base de datos.
      */
     private function uniqueBarcode(Table $products, Generator $faker): string
     {
@@ -230,7 +230,7 @@ class SeedTestDataCommand extends Command
     }
 
     /**
-     * Generates a username not already present in the database.
+     * Genera un nombre de usuario que no exista previamente en la base de datos.
      */
     private function uniqueUsername(Table $users, Generator $faker): string
     {

@@ -4,16 +4,16 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * LogAcceso Controller
+ * Controlador del registro de accesos y auditoría.
  *
  * @property \App\Model\Table\LogAccesoTable $LogAcceso
  */
 class LogAccesoController extends AppController
 {
     /**
-     * Index method
+     * Listado de eventos de acceso.
      *
-     * @return \Cake\Http\Response|null|void Renders view
+     * @return \Cake\Http\Response|null|void Muestra la vista.
      */
     public function index()
     {
@@ -26,11 +26,11 @@ class LogAccesoController extends AppController
     }
 
     /**
-     * View method
+     * Detalle de un registro de acceso.
      *
-     * @param string|null $id Log Acceso id.
-     * @return \Cake\Http\Response|null|void Renders view
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del registro de acceso.
+     * @return \Cake\Http\Response|null|void Muestra la vista.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function view($id = null)
     {
@@ -39,9 +39,9 @@ class LogAccesoController extends AppController
     }
 
     /**
-     * Add method
+     * Alta de un registro de acceso.
      *
-     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
      */
     public function add()
     {
@@ -59,11 +59,11 @@ class LogAccesoController extends AppController
     }
 
     /**
-     * Edit method
+     * Edición de un registro de acceso.
      *
-     * @param string|null $id Log Acceso id.
-     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del registro de acceso.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function edit($id = null)
     {
@@ -81,11 +81,11 @@ class LogAccesoController extends AppController
     }
 
     /**
-     * Delete method
+     * Eliminación de un registro de acceso.
      *
-     * @param string|null $id Log Acceso id.
-     * @return \Cake\Http\Response|null Redirects to index.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del registro de acceso.
+     * @return \Cake\Http\Response|null Redirige al listado.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function delete($id = null)
     {

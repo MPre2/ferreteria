@@ -31,26 +31,25 @@ use Cake\Routing\Middleware\AssetMiddleware;
 use Cake\Routing\Middleware\RoutingMiddleware;
 
 /**
- * Application setup class.
+ * Clase de configuración principal de la aplicación.
  *
- * This defines the bootstrapping logic and middleware layers you
- * want to use in your application.
+ * Define la lógica de arranque y las capas de middleware que utiliza la aplicación.
  *
  * @extends \Cake\Http\BaseApplication<\App\Application>
  */
 class Application extends BaseApplication
 {
     /**
-     * Load all the application configuration and bootstrap logic.
+     * Carga la configuración y la lógica de inicialización de la aplicación.
      *
      * @return void
      */
     public function bootstrap(): void
     {
-        // Call parent to load bootstrap from files.
+        // Llama al método padre para cargar los archivos de arranque.
         parent::bootstrap();
 
-        // By default, does not allow fallback classes.
+        // Por defecto, no permite clases Table de respaldo automáticas.
         FactoryLocator::add(
             'Table',
             (new TableLocator())->allowFallbackClass(false),
@@ -58,41 +57,34 @@ class Application extends BaseApplication
     }
 
     /**
-     * Setup the middleware queue your application will use.
+     * Configura la cola de middlewares de la aplicación.
      *
-     * @param \Cake\Http\MiddlewareQueue $middlewareQueue The middleware queue to setup.
-     * @return \Cake\Http\MiddlewareQueue The updated middleware queue.
+     * @param \Cake\Http\MiddlewareQueue $middlewareQueue Cola de middlewares a configurar.
+     * @return \Cake\Http\MiddlewareQueue Cola de middlewares actualizada.
      */
     public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
     {
         $middlewareQueue
-            // Catch any exceptions in the lower layers,
-            // and make an error page/response
+            // Captura cualquier excepción en capas inferiores y genera la página/respuesta de error.
             ->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
 
-            // Validate Host header to prevent Host Header Injection attacks.
-            // In production, ensures App.fullBaseUrl is configured and validates
-            // the incoming Host header against it.
+            // Valida el encabezado Host para prevenir ataques de Host Header Injection.
+            // En producción verifica que App.fullBaseUrl esté configurado y coincida.
             ->add(new HostHeaderMiddleware())
 
-            // Handle plugin/theme assets like CakePHP normally does.
+            // Gestiona los recursos estáticos de plugins y temas.
             ->add(new AssetMiddleware([
                 'cacheTime' => Configure::read('Asset.cacheTime'),
             ]))
 
-            // Add routing middleware.
-            // If you have a large number of routes connected, turning on routes
-            // caching in production could improve performance.
-            // See https://github.com/CakeDC/cakephp-cached-routing
+            // Agrega el middleware de enrutamiento.
+            // Si hay muchas rutas definidas, conviene activar el caché de rutas en producción.
             ->add(new RoutingMiddleware($this))
 
-            // Parse various types of encoded request bodies so that they are
-            // available as array through $request->getData()
-            // https://book.cakephp.org/5/en/controllers/middleware.html#body-parser-middleware
+            // Parsea los distintos tipos de cuerpo de solicitud para exponerlos en $request->getData().
             ->add(new BodyParserMiddleware())
 
-            // Cross Site Request Forgery (CSRF) Protection Middleware
-            // https://book.cakephp.org/5/en/security/csrf.html#cross-site-request-forgery-csrf-middleware
+            // Protección contra falsificación de solicitudes en sitios cruzados (CSRF).
             ->add(new CsrfProtectionMiddleware([
                 'httponly' => true,
             ]));
@@ -101,22 +93,22 @@ class Application extends BaseApplication
     }
 
     /**
-     * Register application container services.
+     * Registra servicios en el contenedor de dependencias de la aplicación.
      *
-     * @param \Cake\Core\ContainerInterface $container The Container to update.
+     * @param \Cake\Core\ContainerInterface $container Contenedor a actualizar.
      * @return void
      * @link https://book.cakephp.org/5/en/development/dependency-injection.html#dependency-injection
      */
     public function services(ContainerInterface $container): void
     {
-        // Allow your Tables to be dependency injected
+        // Permite inyectar las tablas como dependencias.
         //$container->delegate(new \Cake\ORM\Locator\TableContainer());
     }
 
     /**
-     * Register custom event listeners here
+     * Registra escuchas de eventos personalizados.
      *
-     * @param \Cake\Event\EventManagerInterface $eventManager
+     * @param \Cake\Event\EventManagerInterface $eventManager Gestor de eventos.
      * @return \Cake\Event\EventManagerInterface
      * @link https://book.cakephp.org/5/en/core-libraries/events.html#registering-listeners
      */

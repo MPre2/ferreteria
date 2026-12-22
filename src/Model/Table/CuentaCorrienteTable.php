@@ -9,7 +9,7 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * CuentaCorriente Model
+ * Modelo CuentaCorriente.
  *
  * @method \App\Model\Entity\CuentaCorriente newEmptyEntity()
  * @method \App\Model\Entity\CuentaCorriente newEntity(array $data, array $options = [])
@@ -28,9 +28,9 @@ use Cake\Validation\Validator;
 class CuentaCorrienteTable extends Table
 {
     /**
-     * Initialize method
+     * Inicialización de la tabla.
      *
-     * @param array<string, mixed> $config The configuration for the Table.
+     * @param array<string, mixed> $config Configuración de la tabla.
      * @return void
      */
     // src/Model/Table/CuentaCorrienteTable.php
@@ -56,9 +56,9 @@ class CuentaCorrienteTable extends Table
     }
 
     /**
-     * Default validation rules.
+     * Reglas de validación por defecto.
      *
-     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @param \Cake\Validation\Validator $validator Instancia del validador.
      * @return \Cake\Validation\Validator
      */
     public function validationDefault(Validator $validator): Validator

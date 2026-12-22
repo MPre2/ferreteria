@@ -6,7 +6,7 @@ namespace App\Model\Entity;
 use Cake\ORM\Entity;
 
 /**
- * SolicitudCompra Entity
+ * Entidad SolicitudCompra.
  *
  * @property int $id_solicitud_compra
  * @property int $id_producto

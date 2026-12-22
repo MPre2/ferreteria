@@ -25,10 +25,10 @@ use Cake\Log\Log;
 use Throwable;
 
 /**
- * Application Controller
+ * Controlador de la aplicación.
  *
- * Add your application-wide methods in the class below, your controllers
- * will inherit them.
+ * Los métodos comunes agregados en esta clase serán heredados
+ * por todos los controladores del sistema.
  *
  * @link https://book.cakephp.org/5/en/controllers.html#the-app-controller
  */
@@ -37,16 +37,16 @@ class AppController extends Controller
     public const AUTH_SESSION_KEY = 'Auth.User';
 
     /**
-     * Current authenticated user array from session, or null when anonymous.
+     * Datos del usuario autenticado obtenidos de la sesión, o null si no inició sesión.
      *
      * @var array{id_usuario: int, nombre_usuario: string, rol: string}|null
      */
     protected ?array $currentUser = null;
 
     /**
-     * Initialization hook method.
+     * Método de inicialización.
      *
-     * Use this method to add common initialization code like loading components.
+     * Se utiliza para cargar componentes comunes del sistema.
      *
      * @return void
      */
@@ -58,9 +58,9 @@ class AppController extends Controller
     }
 
     /**
-     * Enforces authentication and role-based authorization on every request.
+     * Exige autenticación y valida permisos por rol en cada solicitud.
      *
-     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Event instance.
+     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Instancia del evento.
      * @return \Cake\Http\Response|null|void
      */
     public function beforeFilter(EventInterface $event)
@@ -102,7 +102,7 @@ class AppController extends Controller
     }
 
     /**
-     * Loads and validates the authenticated user stored in the session.
+     * Obtiene y valida los datos del usuario autenticado guardados en la sesión.
      *
      * @return array{id_usuario: int, nombre_usuario: string, rol: string}|null
      */
@@ -127,7 +127,7 @@ class AppController extends Controller
     }
 
     /**
-     * Redirects unauthenticated users to the welcome/login screen.
+     * Redirige a los usuarios sin sesión iniciada hacia la pantalla de bienvenida y login.
      */
     protected function redirectToLogin(string $controller, string $action): Response
     {
@@ -147,7 +147,7 @@ class AppController extends Controller
     }
 
     /**
-     * Validates that a redirect target is a safe local relative path.
+     * Verifica que la ruta de redirección sea interna y relativa para evitar redirecciones abiertas.
      */
     protected function isSafeRedirectTarget(?string $target): bool
     {
@@ -170,7 +170,7 @@ class AppController extends Controller
     }
 
     /**
-     * Persists an audit entry in log_acceso without breaking user flows on failure.
+     * Registra un evento de auditoría en log_acceso sin interrumpir el flujo si falla.
      */
     protected function recordAccessLog(int $userId, string $action): void
     {

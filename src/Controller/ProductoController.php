@@ -4,16 +4,16 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Producto Controller
+ * Controlador de productos y stock.
  *
  * @property \App\Model\Table\ProductoTable $Producto
  */
 class ProductoController extends AppController
 {
     /**
-     * Index method
+     * Listado de productos.
      *
-     * @return \Cake\Http\Response|null|void Renders view
+     * @return \Cake\Http\Response|null|void Muestra la vista.
      */
     public function index()
     {
@@ -24,11 +24,11 @@ class ProductoController extends AppController
     }
 
     /**
-     * View method
+     * Detalle de un producto.
      *
-     * @param string|null $id Producto id.
-     * @return \Cake\Http\Response|null|void Renders view
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del producto.
+     * @return \Cake\Http\Response|null|void Muestra la vista.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function view($id = null)
     {
@@ -37,9 +37,9 @@ class ProductoController extends AppController
     }
 
     /**
-     * Add method
+     * Alta de un producto.
      *
-     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
      */
     public function add()
     {
@@ -57,11 +57,11 @@ class ProductoController extends AppController
     }
 
     /**
-     * Edit method
+     * Edición de un producto.
      *
-     * @param string|null $id Producto id.
-     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del producto.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function edit($id = null)
     {
@@ -79,11 +79,11 @@ class ProductoController extends AppController
     }
 
     /**
-     * Delete method
+     * Baja de un producto.
      *
-     * @param string|null $id Producto id.
-     * @return \Cake\Http\Response|null Redirects to index.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del producto.
+     * @return \Cake\Http\Response|null Redirige al listado.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function delete($id = null)
     {

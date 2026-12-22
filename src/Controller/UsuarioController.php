@@ -7,16 +7,16 @@ use App\Security\AccessControl;
 use Cake\Database\Exception\QueryException;
 
 /**
- * Usuario Controller
+ * Controlador de usuarios y autenticación.
  *
  * @property \App\Model\Table\UsuarioTable $Usuario
  */
 class UsuarioController extends AppController
 {
     /**
-     * Welcome & login screen.
+     * Pantalla de bienvenida e inicio de sesión.
      *
-     * @return \Cake\Http\Response|null|void Renders login view or redirects when authenticated.
+     * @return \Cake\Http\Response|null|void Muestra el login o redirige si ya hay sesión activa.
      */
     public function login()
     {
@@ -89,9 +89,9 @@ class UsuarioController extends AppController
     }
 
     /**
-     * Logs out the current user via POST (CSRF-protected).
+     * Cierra la sesión del usuario actual mediante POST (protegido con CSRF).
      *
-     * @return \Cake\Http\Response|null Redirects to login screen.
+     * @return \Cake\Http\Response|null Redirige a la pantalla de login.
      */
     public function logout()
     {
@@ -108,9 +108,9 @@ class UsuarioController extends AppController
     }
 
     /**
-     * Index method
+     * Listado de usuarios.
      *
-     * @return \Cake\Http\Response|null|void Renders view
+     * @return \Cake\Http\Response|null|void Muestra la vista.
      */
     public function index()
     {
@@ -122,11 +122,11 @@ class UsuarioController extends AppController
     }
 
     /**
-     * View method
+     * Detalle de un usuario.
      *
-     * @param string|null $id Usuario id.
-     * @return \Cake\Http\Response|null|void Renders view
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del usuario.
+     * @return \Cake\Http\Response|null|void Muestra la vista.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function view($id = null)
     {
@@ -136,9 +136,9 @@ class UsuarioController extends AppController
     }
 
     /**
-     * Add method
+     * Alta de un nuevo usuario.
      *
-     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
      */
     public function add()
     {
@@ -174,11 +174,11 @@ class UsuarioController extends AppController
     }
 
     /**
-     * Edit method
+     * Edición de un usuario existente.
      *
-     * @param string|null $id Usuario id.
-     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del usuario.
+     * @return \Cake\Http\Response|null|void Redirige al guardar correctamente o muestra el formulario.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function edit($id = null)
     {
@@ -224,11 +224,11 @@ class UsuarioController extends AppController
     }
 
     /**
-     * Delete method
+     * Baja de un usuario.
      *
-     * @param string|null $id Usuario id.
-     * @return \Cake\Http\Response|null Redirects to index.
-     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     * @param string|null $id ID del usuario.
+     * @return \Cake\Http\Response|null Redirige al listado.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException Cuando no se encuentra el registro.
      */
     public function delete($id = null)
     {

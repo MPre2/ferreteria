@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 /**
- * Single source of truth for user roles and controller/action permissions.
+ * Única fuente de verdad para los roles de usuario y los permisos por controlador/acción.
  */
 final class AccessControl
 {
@@ -14,7 +14,7 @@ final class AccessControl
     public const ROLE_RRHH = 'RRHH';
 
     /**
-     * Human-readable labels for each role.
+     * Etiquetas legibles para mostrar cada rol en la interfaz.
      *
      * @var array<string, string>
      */
@@ -26,7 +26,7 @@ final class AccessControl
     ];
 
     /**
-     * Short descriptions for each role.
+     * Descripción breve del alcance de cada rol.
      *
      * @var array<string, string>
      */
@@ -38,7 +38,7 @@ final class AccessControl
     ];
 
     /**
-     * Actions accessible without authentication.
+     * Acciones accesibles sin iniciar sesión.
      *
      * @var array<string, list<string>>
      */
@@ -47,7 +47,7 @@ final class AccessControl
     ];
 
     /**
-     * Actions accessible to any authenticated user regardless of role.
+     * Acciones accesibles para cualquier usuario autenticado, sin importar su rol.
      *
      * @var array<string, list<string>>
      */
@@ -57,8 +57,8 @@ final class AccessControl
     ];
 
     /**
-     * Explicit permissions matrix per role.
-     * Use ['*'] to allow every action in a controller.
+     * Matriz explícita de permisos por rol.
+     * Usar ['*'] para habilitar todas las acciones de un controlador.
      *
      * @var array<string, array<string, list<string>>>
      */
@@ -97,7 +97,7 @@ final class AccessControl
     ];
 
     /**
-     * Modules summary displayed to administrators and on the home screen.
+     * Resumen de módulos y permisos que se muestra en el panel principal.
      *
      * @var list<array{module: string, controller: string, admin: string, vendedor: string, deposito: string, rrhh: string}>
      */
@@ -185,7 +185,7 @@ final class AccessControl
     ];
 
     /**
-     * Checks whether an action can be accessed without authentication.
+     * Indica si una acción puede accederse sin autenticación.
      */
     public static function isPublic(string $controller, string $action): bool
     {
@@ -195,7 +195,7 @@ final class AccessControl
     }
 
     /**
-     * Checks whether a given role is permitted to access a controller action.
+     * Indica si un rol tiene permiso para ejecutar una acción en un controlador.
      */
     public static function canAccess(?string $role, string $controller, string $action = 'index'): bool
     {
@@ -224,7 +224,7 @@ final class AccessControl
     }
 
     /**
-     * Returns whether the role has access to sensitive product cost prices.
+     * Indica si el rol puede ver los precios de costo de los productos.
      */
     public static function canViewCosts(?string $role): bool
     {
@@ -232,7 +232,7 @@ final class AccessControl
     }
 
     /**
-     * Returns whether the role is administrator.
+     * Indica si el rol corresponde a un administrador.
      */
     public static function isAdmin(?string $role): bool
     {
@@ -240,7 +240,7 @@ final class AccessControl
     }
 
     /**
-     * Returns the display label for a role.
+     * Devuelve la etiqueta legible asociada a un rol.
      */
     public static function roleLabel(?string $role): string
     {
@@ -250,7 +250,7 @@ final class AccessControl
     }
 
     /**
-     * Returns all valid roles as value => label pairs.
+     * Devuelve todos los roles válidos como pares clave => etiqueta.
      *
      * @return array<string, string>
      */
@@ -260,7 +260,7 @@ final class AccessControl
     }
 
     /**
-     * Returns all valid role keys.
+     * Devuelve todas las claves de rol válidas.
      *
      * @return list<string>
      */

@@ -10,7 +10,7 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * DetalleVenta Model
+ * Modelo DetalleVenta.
  *
  * @method \App\Model\Entity\DetalleVentum newEmptyEntity()
  * @method \App\Model\Entity\DetalleVentum newEntity(array $data, array $options = [])
@@ -29,9 +29,9 @@ use Cake\Validation\Validator;
 class DetalleVentaTable extends Table
 {
     /**
-     * Initialize method
+     * Inicialización de la tabla.
      *
-     * @param array<string, mixed> $config The configuration for the Table.
+     * @param array<string, mixed> $config Configuración de la tabla.
      * @return void
      */
     public function initialize(array $config): void
@@ -44,9 +44,9 @@ class DetalleVentaTable extends Table
     }
 
     /**
-     * Default validation rules.
+     * Reglas de validación por defecto.
      *
-     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @param \Cake\Validation\Validator $validator Instancia del validador.
      * @return \Cake\Validation\Validator
      */
     public function validationDefault(Validator $validator): Validator

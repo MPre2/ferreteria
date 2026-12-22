@@ -9,7 +9,7 @@ use Cake\ORM\Table;
 use Cake\Validation\Validator;
 
 /**
- * LogAcceso Model
+ * Modelo LogAcceso.
  *
  * @method \App\Model\Entity\LogAcceso newEmptyEntity()
  * @method \App\Model\Entity\LogAcceso newEntity(array $data, array $options = [])
@@ -28,9 +28,9 @@ use Cake\Validation\Validator;
 class LogAccesoTable extends Table
 {
     /**
-     * Initialize method
+     * Inicialización de la tabla.
      *
-     * @param array<string, mixed> $config The configuration for the Table.
+     * @param array<string, mixed> $config Configuración de la tabla.
      * @return void
      */
     public function initialize(array $config): void
@@ -48,9 +48,9 @@ class LogAccesoTable extends Table
     }
 
     /**
-     * Default validation rules.
+     * Reglas de validación por defecto.
      *
-     * @param \Cake\Validation\Validator $validator Validator instance.
+     * @param \Cake\Validation\Validator $validator Instancia del validador.
      * @return \Cake\Validation\Validator
      */
     public function validationDefault(Validator $validator): Validator

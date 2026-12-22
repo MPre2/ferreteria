@@ -6,7 +6,7 @@ namespace App\Model\Entity;
 use Cake\ORM\Entity;
 
 /**
- * Usuario Entity
+ * Entidad Usuario.
  *
  * @property int $id_usuario
  * @property string $nombre_usuario
@@ -17,11 +17,9 @@ use Cake\ORM\Entity;
 class Usuario extends Entity
 {
     /**
-     * Fields that can be mass assigned using newEntity() or patchEntity().
+     * Campos habilitados para asignación masiva con newEntity() o patchEntity().
      *
-     * Note that when '*' is set to true, this allows all unspecified fields to
-     * be mass assigned. For security purposes, it is advised to set '*' to false
-     * (or remove it), and explicitly make individual fields accessible as needed.
+     * Por seguridad, se recomienda asignar explícitamente solo los campos permitidos.
      *
      * @var array<string, bool>
      */
@@ -33,7 +31,7 @@ class Usuario extends Entity
     ];
 
     /**
-     * Fields excluded from JSON/array serialization.
+     * Campos excluidos al serializar la entidad a JSON o arreglo.
      *
      * @var list<string>
      */
@@ -42,7 +40,7 @@ class Usuario extends Entity
     ];
 
     /**
-     * Hashes plain-text passwords before persisting while avoiding double-hashing.
+     * Cifra contraseñas en texto plano antes de guardarlas evitando doble hash.
      */
     protected function _setContrasena(?string $password): ?string
     {

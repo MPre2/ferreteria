@@ -17,23 +17,20 @@ declare(strict_types=1);
 namespace App\View;
 
 /**
- * A view class that is used for AJAX responses.
- * Currently only switches the default layout and sets the response type -
- * which just maps to text/html by default.
+ * Clase de vista utilizada para respuestas AJAX.
+ * Cambia el layout por defecto y define el tipo de respuesta correspondiente.
  */
 class AjaxView extends AppView
 {
     /**
-     * The name of the layout file to render the view inside of. The name
-     * specified is the filename of the layout in /templates/Layout without
-     * the .php extension.
+     * Nombre del archivo de layout dentro de /templates/layout sin extensión .php.
      *
      * @var string
      */
     protected string $layout = 'ajax';
 
     /**
-     * Initialization hook method.
+     * Método de inicialización de la vista.
      *
      * @return void
      */

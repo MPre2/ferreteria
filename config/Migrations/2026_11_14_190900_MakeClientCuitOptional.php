@@ -6,7 +6,7 @@ use Migrations\BaseMigration;
 class MakeClientCuitOptional extends BaseMigration
 {
     /**
-     * Make the customer CUIT/CUIL column nullable.
+     * Permite valores nulos en la columna cuit_cuil del cliente.
      *
      * @return void
      */

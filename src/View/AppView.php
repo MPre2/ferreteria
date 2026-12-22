@@ -18,20 +18,16 @@ namespace App\View;
 use Cake\View\View;
 
 /**
- * Application View
- *
- * Your application's default view class
+ * Vista base de la aplicación.
  *
  * @link https://book.cakephp.org/5/en/views.html#the-app-view
  */
 class AppView extends View
 {
     /**
-     * Initialization hook method.
+     * Método de inicialización de la vista.
      *
-     * Use this method to add common initialization code like adding helpers.
-     *
-     * e.g. `$this->addHelper('Html');`
+     * Permite agregar código común, como cargar helpers.
      *
      * @return void
      */

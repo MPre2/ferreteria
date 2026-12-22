@@ -19,26 +19,26 @@ namespace App\Controller;
 use Cake\Event\EventInterface;
 
 /**
- * Error Handling Controller
+ * Controlador de manejo de errores.
  *
- * Controller used by ExceptionRenderer to render error responses.
+ * Utilizado por ExceptionRenderer para renderizar las respuestas de error.
  */
 class ErrorController extends AppController
 {
     /**
-     * Initialization hook method.
+     * Método de inicialización.
      *
      * @return void
      */
     public function initialize(): void
     {
-        // Only add parent::initialize() if you are confident your `AppController` is safe.
+        // Solo agregar parent::initialize() si se confirma que AppController es seguro en errores.
     }
 
     /**
-     * beforeFilter callback.
+     * Callback beforeFilter.
      *
-     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Event.
+     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Evento.
      * @return void
      */
     public function beforeFilter(EventInterface $event): void
@@ -46,9 +46,9 @@ class ErrorController extends AppController
     }
 
     /**
-     * beforeRender callback.
+     * Callback beforeRender.
      *
-     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Event.
+     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Evento.
      * @return void
      */
     public function beforeRender(EventInterface $event): void
@@ -59,9 +59,9 @@ class ErrorController extends AppController
     }
 
     /**
-     * afterFilter callback.
+     * Callback afterFilter.
      *
-     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Event.
+     * @param \Cake\Event\EventInterface<\Cake\Controller\Controller> $event Evento.
      * @return void
      */
     public function afterFilter(EventInterface $event): void

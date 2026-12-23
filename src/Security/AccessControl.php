@@ -31,10 +31,15 @@ final class AccessControl
      * @var array<string, string>
      */
     public const ROLE_DESCRIPTIONS = [
-        self::ROLE_ADMIN => 'Acceso total al sistema: ventas, productos, costos, compras, proveedores, clientes, cuentas corrientes, usuarios y auditoría.',
-        self::ROLE_VENDEDOR => 'Operación comercial diaria: registrar y consultar ventas, ver precios de venta y stock, dar de alta clientes, consultar cuentas corrientes y ver solicitudes pendientes.',
-        self::ROLE_DEPOSITO => 'Gestión de stock y abastecimiento: consultar, crear y editar productos (con costos), solicitudes de compra, compras y proveedores, sin permisos de eliminación.',
-        self::ROLE_RRHH => 'Recursos humanos: destinado a la gestión de empleados de la ferretería (módulo actualmente en desarrollo).',
+        self::ROLE_ADMIN => 'Acceso total al sistema: ventas, reportes, productos, costos, compras, proveedores, '
+            . 'clientes, cuentas corrientes, usuarios y auditoría.',
+        self::ROLE_VENDEDOR => 'Operación comercial diaria: registrar y consultar ventas, realizar el arqueo del día,'
+            . ' ver precios de venta y stock, dar de alta clientes, consultar cuentas corrientes y ver solicitudes '
+            . 'pendientes.',
+        self::ROLE_DEPOSITO => 'Gestión de stock y abastecimiento: consultar, crear y editar productos (con costos), '
+            . 'solicitudes de compra, compras y proveedores, sin permisos de eliminación.',
+        self::ROLE_RRHH => 'Recursos humanos: destinado a la gestión de empleados de la ferretería '
+            . '(módulo actualmente en desarrollo).',
     ];
 
     /**
@@ -64,6 +69,7 @@ final class AccessControl
      */
     private const ROLE_PERMISSIONS = [
         self::ROLE_ADMIN => [
+            'Reporte' => ['index', 'generar'],
             'Venta' => ['index', 'view', 'add', 'edit', 'delete'],
             'DetalleVenta' => ['index', 'view', 'add', 'edit', 'delete'],
             'Producto' => ['index', 'view', 'add', 'edit', 'delete'],
@@ -77,6 +83,7 @@ final class AccessControl
             'LogAcceso' => ['index', 'view'],
         ],
         self::ROLE_VENDEDOR => [
+            'Reporte' => ['index', 'generar'],
             'Venta' => ['index', 'view', 'add'],
             'DetalleVenta' => ['index', 'view'],
             'Producto' => ['index', 'view'],

@@ -28,6 +28,13 @@ $navigation = [
         'group' => 'MOVIMIENTOS',
     ],
     [
+        'label' => 'Arqueo y reportes',
+        'controller' => 'Reporte',
+        'action' => 'index',
+        'icon' => '▤',
+        'group' => 'MOVIMIENTOS',
+    ],
+    [
         'label' => 'Productos y stock',
         'controller' => 'Producto',
         'action' => 'index',

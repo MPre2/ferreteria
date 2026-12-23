@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 /**
- * Única fuente de verdad para los roles de usuario y los permisos por controlador/acción.
+ * Centralizo los roles de usuario y los permisos por controlador y acción.
  */
 final class AccessControl
 {
@@ -14,7 +14,7 @@ final class AccessControl
     public const ROLE_RRHH = 'RRHH';
 
     /**
-     * Etiquetas legibles para mostrar cada rol en la interfaz.
+     * Defino las etiquetas legibles que muestro para cada rol.
      *
      * @var array<string, string>
      */
@@ -26,7 +26,7 @@ final class AccessControl
     ];
 
     /**
-     * Descripción breve del alcance de cada rol.
+     * Describo brevemente el alcance de cada rol.
      *
      * @var array<string, string>
      */
@@ -43,7 +43,7 @@ final class AccessControl
     ];
 
     /**
-     * Acciones accesibles sin iniciar sesión.
+     * Defino las acciones que permito sin iniciar sesión.
      *
      * @var array<string, list<string>>
      */
@@ -52,7 +52,7 @@ final class AccessControl
     ];
 
     /**
-     * Acciones accesibles para cualquier usuario autenticado, sin importar su rol.
+     * Defino las acciones que permito a cualquier usuario autenticado, sin importar su rol.
      *
      * @var array<string, list<string>>
      */
@@ -62,8 +62,8 @@ final class AccessControl
     ];
 
     /**
-     * Matriz explícita de permisos por rol.
-     * Usar ['*'] para habilitar todas las acciones de un controlador.
+     * Defino explícitamente los permisos de cada rol.
+     * Uso ['*'] para habilitar todas las acciones de un controlador.
      *
      * @var array<string, array<string, list<string>>>
      */
@@ -99,12 +99,12 @@ final class AccessControl
             'Proveedor' => ['index', 'view', 'add', 'edit'],
         ],
         self::ROLE_RRHH => [
-            // El módulo de empleados se habilitará en una próxima etapa.
+            // Habilitaré el módulo de empleados en una próxima etapa.
         ],
     ];
 
     /**
-     * Resumen de módulos y permisos que se muestra en el panel principal.
+     * Resumo los módulos y permisos que muestro en el panel principal.
      *
      * @var list<array{module: string, controller: string, admin: string, vendedor: string, deposito: string, rrhh: string}>
      */
@@ -123,6 +123,14 @@ final class AccessControl
             'admin' => 'Total (incluye precios de costo)',
             'vendedor' => 'Solo lectura (sin precios de costo)',
             'deposito' => 'Ver, crear y editar (sin eliminar)',
+            'rrhh' => 'Sin acceso',
+        ],
+        [
+            'module' => 'Arqueo y reportes',
+            'controller' => 'Reporte',
+            'admin' => 'Arqueo por rango y reportes de ventas, artículos y compras',
+            'vendedor' => 'Arqueo del día en curso',
+            'deposito' => 'Sin acceso',
             'rrhh' => 'Sin acceso',
         ],
         [
@@ -192,7 +200,7 @@ final class AccessControl
     ];
 
     /**
-     * Indica si una acción puede accederse sin autenticación.
+     * Indico si permito acceder a una acción sin autenticación.
      */
     public static function isPublic(string $controller, string $action): bool
     {
@@ -202,7 +210,7 @@ final class AccessControl
     }
 
     /**
-     * Indica si un rol tiene permiso para ejecutar una acción en un controlador.
+     * Indico si un rol puede ejecutar una acción en un controlador.
      */
     public static function canAccess(?string $role, string $controller, string $action = 'index'): bool
     {
@@ -231,7 +239,7 @@ final class AccessControl
     }
 
     /**
-     * Indica si el rol puede ver los precios de costo de los productos.
+     * Indico si el rol puede ver los precios de costo de los productos.
      */
     public static function canViewCosts(?string $role): bool
     {
@@ -239,7 +247,7 @@ final class AccessControl
     }
 
     /**
-     * Indica si el rol corresponde a un administrador.
+     * Indico si el rol corresponde a un administrador.
      */
     public static function isAdmin(?string $role): bool
     {
@@ -247,7 +255,7 @@ final class AccessControl
     }
 
     /**
-     * Devuelve la etiqueta legible asociada a un rol.
+     * Devuelvo la etiqueta legible asociada a un rol.
      */
     public static function roleLabel(?string $role): string
     {
@@ -257,7 +265,7 @@ final class AccessControl
     }
 
     /**
-     * Devuelve todos los roles válidos como pares clave => etiqueta.
+     * Devuelvo todos los roles válidos como pares clave => etiqueta.
      *
      * @return array<string, string>
      */
@@ -267,7 +275,7 @@ final class AccessControl
     }
 
     /**
-     * Devuelve todas las claves de rol válidas.
+     * Devuelvo todas las claves de rol válidas.
      *
      * @return list<string>
      */

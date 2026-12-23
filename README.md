@@ -93,8 +93,8 @@ Amplié el campo `usuario.rol` mediante la migración `addDepositoAndRrhhRoles.p
 
 | Rol | Alcance y permisos principales |
 | --- | --- |
-| **`ADMIN`** (Administrador) | Acceso total a ventas, detalle de ventas, productos (incluido `precio_costo`), compras, detalle de compras, solicitudes de compra, clientes, proveedores, cuentas corrientes y usuarios. En `LogAcceso` cuenta con acceso de solo lectura para preservar la auditoría. |
-| **`VENDEDOR`** (Vendedor) | Puede registrar y consultar ventas, ver detalle de ventas, consultar productos y stock (sin `precio_costo`), consultar y dar de alta clientes, ver cuentas corrientes y consultar solicitudes de compra pendientes. Sin acceso a compras, proveedores, usuarios ni logs. |
+| **`ADMIN`** (Administrador) | Acceso total a ventas, detalle de ventas, productos (incluido `precio_costo`), compras, detalle de compras, solicitudes de compra, clientes, proveedores, cuentas corrientes y usuarios. Puede generar arqueos y reportes de ventas, artículos y compras por rango de fechas. En `LogAcceso` cuenta con acceso de solo lectura para preservar la auditoría. |
+| **`VENDEDOR`** (Vendedor) | Puede registrar y consultar ventas, ver detalle de ventas, consultar productos y stock (sin `precio_costo`), consultar y dar de alta clientes, ver cuentas corrientes y consultar solicitudes de compra pendientes. Puede generar el arqueo de caja del día en curso. Sin acceso a compras, proveedores, usuarios ni logs. |
 | **`DEPOSITO`** (Depósito) | Puede ver, crear y editar productos (incluido `precio_costo`), solicitudes de compra, compras, detalle de compras y proveedores, **sin permisos de eliminación**. Sin acceso a ventas, clientes, cuentas corrientes, usuarios ni logs. |
 | **`RRHH`** (Recursos Humanos) | Destinado a la gestión de empleados de la ferretería. Por el momento accede solo al panel de inicio con un aviso de módulo en desarrollo y a la opción de cerrar sesión. |
 

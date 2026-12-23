@@ -17,7 +17,7 @@ class ReporteController extends AppController
     ];
 
     /**
-     * Muestra el formulario de arqueo o reportes según el perfil autenticado.
+     * Muestro el formulario de arqueo o reportes según el perfil autenticado.
      *
      * @return void
      */
@@ -29,7 +29,7 @@ class ReporteController extends AppController
     }
 
     /**
-     * Genera un reporte imprimible para el período permitido al perfil.
+     * Genero un reporte imprimible para el período permitido al perfil.
      *
      * @return void
      */
@@ -141,12 +141,12 @@ class ReporteController extends AppController
     }
 
     /**
-     * Valida una fecha ISO recibida desde el formulario.
+     * Valido una fecha ISO que recibo desde el formulario.
      *
-     * @param mixed $value Fecha recibida.
-     * @param string $field Nombre del campo para informar errores.
+     * @param mixed $value Fecha que recibo.
+     * @param string $field Nombre del campo que uso para informar errores.
      * @return \DateTimeImmutable
-     * @throws \Cake\Http\Exception\BadRequestException Cuando la fecha no es válida.
+     * @throws \Cake\Http\Exception\BadRequestException Si recibo una fecha no válida.
      */
     private function parseDate(mixed $value, string $field): DateTimeImmutable
     {
